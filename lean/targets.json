@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015316-69B3-NortonSecondDifferencesAttainEveryInteger",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, form the signed second difference of the Norton length $a(n)$.\n\n$$\nf(n)=a(n+1)+a(n-1)-2a(n).\n$$\n\nFor every integer $m\\in\\mathbb{Z}$, is there an integer $n\\ge 3$ such that $f(n)=m$?\n\nZelinsky asks in particular whether $f(n)$ ever equals zero. Exact evaluation gives $a(42)=3900$, $a(43)=4112$, and $a(44)=4324$, so $f(43)=0$.",
+          "title": "Zelinsky’s Question Four on the range of second differences of Norton lengths",
+          "value": "The question asks which signed changes can occur between successive increments of the length needed to cross Norton's prime-product threshold."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，定义诺顿长度 $a(n)$ 的有符号二阶差分。\n\n$$\nf(n)=a(n+1)+a(n-1)-2a(n).\n$$\n\n对每个整数 $m\\in\\mathbb{Z}$，是否都存在整数 $n\\ge 3$，使得 $f(n)=m$？\n\n泽林斯基特别问到 $f(n)$ 能否为零。精确计算得到 $a(42)=3900$、$a(43)=4112$、$a(44)=4324$，因此 $f(43)=0$。",
+          "title": "泽林斯基第四问中的诺顿长度二阶差分值域",
+          "value": "此问考察跨过诺顿素数乘积阈值所需长度的相邻增量，以及这些增量之差能取哪些整数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Five, page forty-five, Question Four in the list following Proposition Three. The preceding discussion defines the second difference. Section Five, page thirty-five, Equation Eighty and the sentence introducing Norton's length for starting indices greater than one.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the range question. He attributes the prime-product length to K. Norton.",
+        "revision": "4d6306cb5b7e73f2e38648b6e554840db946d63e",
+        "sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81"
+      },
+      "state": "preparing",
+      "target_digest": "8a18f04446586d78b367bcc4e1899851a58e7b36ecba0217098195a63eb53b36"
+    }
+  }
 }
