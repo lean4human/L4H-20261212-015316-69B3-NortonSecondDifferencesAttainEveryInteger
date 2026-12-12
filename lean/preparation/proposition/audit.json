@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Ordinal one denotes the prime two. The smallest ordinal used by the target witnesses is two, which selects three and gives a nonzero denominator.",
+      "clause": "prime-indexing",
+      "conclusion": "At each product offset the same prime enters the numerator and determines the denominator by subtracting one in the rationals.",
+      "definitions": "The source lists primes in increasing order from two. Lean subtracts one to convert the one-based index to the zero-based prime enumeration.",
+      "dependencies": "The target uses the Mathlib enumeration of primes. Page thirty-five introduces the corresponding ordinals just before Equation Eighty.",
+      "hypotheses": "The center bound of three makes each starting ordinal at least two. Every product offset preserves that lower bound.",
+      "nonvacuity": "Infinitely many primes ensure that every admissible ordinal and offset specifies an actual prime.",
+      "quantifiers": "Every prime ordinal used in the three products comes from an admissible starting index and a nonnegative offset.",
+      "scope_and_credit": "Zelinsky sets the prime notation on page thirty-five and credits K. Norton for the prime-product crossing length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length of one has preceding empty product one. At starting ordinals at least two, each nonempty numerator is odd and each denominator is even, which excludes equality to two.",
+      "clause": "norton-length",
+      "conclusion": "The preceding product has one fewer factor than the full product. The shifted range and both strict comparisons give the length in Equation Eighty.",
+      "definitions": "The product takes the indicated number of consecutive primes from the chosen starting index. Each factor is the prime divided by one less than itself.",
+      "dependencies": "The target uses order and finite products in the rationals. Divergence of the Euler prime product and parity of the factors justify the interpretation of the lengths.",
+      "hypotheses": "The length is positive. The preceding product is strictly below two and the product at the given length is strictly above two.",
+      "nonvacuity": "The Euler prime product grows without bound from every fixed starting ordinal. Each factor exceeds one, so the strict crossing exists and its length is unique.",
+      "quantifiers": "Each allowed starting ordinal has a unique positive crossing length. A target witness gives the lengths at each of the three relevant starting ordinals.",
+      "scope_and_credit": "Page thirty-five credits K. Norton for this length. The target applies the definition at the three indices needed by Question Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible center of three the preceding length starts at the second prime. The integer expression permits zero and negative values.",
+      "clause": "signed-second-difference",
+      "conclusion": "Casting the lengths to integers before subtraction preserves the signs and coefficients of the formula on page forty-five.",
+      "definitions": "The signed second difference adds the following and preceding lengths and subtracts twice the current length.",
+      "dependencies": "The second difference uses the length from Equation Eighty and integer arithmetic on the three corresponding natural number witnesses.",
+      "hypotheses": "The center starts at three so that the center and its two neighbors all lie in the domain of Equation Eighty.",
+      "nonvacuity": "The recorded strict crossings at indices forty-two, forty-three and forty-four give a center of forty-three with signed second difference zero.",
+      "quantifiers": "A single center index determines the preceding, current and following start positions for the three crossing lengths in the difference.",
+      "scope_and_credit": "Zelinsky defines this difference before Question Four. The frozen manuscript records the exact calculation of the zero instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero instance receives an explicit question in the source. The universal quantifier also includes every positive and negative integer.",
+      "clause": "every-integer",
+      "conclusion": "The affirmative proposition requires each prescribed integer to be attained by the signed second difference at an admissible center.",
+      "definitions": "Each length witness is selected by the threshold predicate, so the equality uses the uniquely defined second difference at its chosen center.",
+      "dependencies": "The existential witnesses use the lengths of Equation Eighty and the signed second-difference definition immediately before Question Four.",
+      "hypotheses": "The center is a natural number at least three. The source imposes no condition on the sign or size of the requested integer.",
+      "nonvacuity": "The threshold lengths exist at the center and both neighbors. The recorded center of forty-three answers the zero instance.",
+      "quantifiers": "The target quantifies over all integers. For each value it requires a center and the three associated length witnesses.",
+      "scope_and_credit": "Joshua Zelinsky posed the full range question in Question Four. His Question Five asks about the positive integer range of first differences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e6ad560839d49716568c077b403bbdaa4e8999bca78ec8669737bc54e8ded7b",
+  "repository": "lean4human/L4H-20261212-015316-69B3-NortonSecondDifferencesAttainEveryInteger",
+  "reviewer_operation": "site-review-sQNLBAm5FHS6V5YhkypEB8kWm0_T8N7uH5fH6pdbDhg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers Question Four on page forty-five and Equation Eighty on page thirty-five. The clauses account for prime indexing, strict crossing lengths, the signed second difference and the full quantification over integer values. The center bound and its three length witnesses give the inherited domain of the source difference. The original zero question is one instance of the full range obligation and has an exact example in the frozen manuscript.",
+  "source_digest": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81",
+  "target_id": "proposition"
+}

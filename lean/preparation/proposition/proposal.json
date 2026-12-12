@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_r$ be the $r$th prime, with $p_1=2$.",
+      "id": "prime-indexing",
+      "lean_fragment": "let primeAt : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $a(n)$ be the unique positive integer $k$ for which the following strict inequalities hold.\n\n$$\n\\prod_{r=n}^{n+k-2}\\frac{p_r}{p_r-1}<2<\n\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}.\n$$\n\nThe empty product is $1$.",
+      "id": "norton-length",
+      "lean_fragment": "let productFrom : ℕ → ℕ → ℚ := fun n k =>\n    (Finset.range k).prod (fun i =>\n      (primeAt (n + i) : ℚ) / ((primeAt (n + i) : ℚ) - 1))\n  let crossesThreshold : ℕ → ℕ → Prop := fun n k =>\n    0 < k ∧ productFrom n (k - 1) < 2 ∧ 2 < productFrom n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$, form the signed second difference of the Norton length $a(n)$.\n\n$$\nf(n)=a(n+1)+a(n-1)-2a(n).\n$$",
+      "id": "signed-second-difference",
+      "lean_fragment": "3 ≤ n ∧\n      crossesThreshold (n - 1) previous ∧\n      crossesThreshold n current ∧\n      crossesThreshold (n + 1) following ∧\n      (following : ℤ) + (previous : ℤ) - 2 * (current : ℤ) = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\in\\mathbb{Z}$, is there an integer $n\\ge 3$ such that $f(n)=m$?",
+      "id": "every-integer",
+      "lean_fragment": "∀ m : ℤ, ∃ n previous current following : ℕ,\n    3 ≤ n ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d6306cb5b7e73f2e38648b6e554840db946d63e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full integer range question using the strict crossing lengths at three consecutive starting indices. An exact example answers the zero instance.",
+      "credit": "Joshua Zelinsky posed Question Four in his 2021 Integers article and attributes the prime-product crossing length to K. Norton.",
+      "motivation": "Zelinsky asks how the increase in Norton length changes when the starting prime advances and whether every signed integer change can occur.",
+      "statement": "For each integer $n\\ge 3$, form the signed second difference of the Norton length $a(n)$.\n\n$$\nf(n)=a(n+1)+a(n-1)-2a(n).\n$$\n\nFor every integer $m\\in\\mathbb{Z}$, is there an integer $n\\ge 3$ such that $f(n)=m$?\n\nZelinsky asks in particular whether $f(n)$ ever equals zero. Exact evaluation gives $a(42)=3900$, $a(43)=4112$, and $a(44)=4324$, so $f(43)=0$.",
+      "title": "Zelinsky’s Question Four on the range of second differences of Norton lengths"
+    },
+    "zh": {
+      "contribution": "这一形式化用三个相邻起始下标处严格跨过阈值的长度陈述二阶差分的完整整数值域问题。精确计算给出了零值的见证。",
+      "credit": "约书亚·泽林斯基在二〇二一年发表于 Integers 的论文中提出第四问，并将素数乘积的跨越长度归功于诺顿。",
+      "motivation": "泽林斯基考察起始素数依次后移时诺顿长度的增量如何变化，并询问相邻增量之差能否取遍全体整数。",
+      "statement": "对每个整数 $n\\ge 3$，定义诺顿长度 $a(n)$ 的有符号二阶差分。\n\n$$\nf(n)=a(n+1)+a(n-1)-2a(n).\n$$\n\n对每个整数 $m\\in\\mathbb{Z}$，是否都存在整数 $n\\ge 3$，使得 $f(n)=m$？\n\n泽林斯基特别问到 $f(n)$ 能否为零。精确计算得到 $a(42)=3900$、$a(43)=4112$、$a(44)=4324$，因此 $f(43)=0$。",
+      "title": "泽林斯基第四问中的诺顿长度二阶差分值域"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015316-69B3-NortonSecondDifferencesAttainEveryInteger",
+  "review_scope": {
+    "boundary_cases": "The first center is three, the empty product is one, both threshold inequalities are strict, and the range includes negative values and zero.",
+    "correspondence": {
+      "conclusion": "For every integer value there is an admissible center at which the signed second difference equals that value.",
+      "correspondence": "The zero-based Lean enumeration is shifted to one-based source indices. The products are rational and the difference is computed after casting lengths to integers.",
+      "definitions": "Equation Eighty on page thirty-five defines the crossing length with two strict comparisons. Page forty-five defines the second difference from three consecutive lengths.",
+      "hypotheses": "The length starts at the second prime or later. A center of at least three keeps all three starting indices in the domain of the length.",
+      "reviewer": "site-review-sQNLBAm5FHS6V5YhkypEB8kWm0_T8N7uH5fH6pdbDhg",
+      "scope": "The target states the affirmative range claim of Question Four. The explicit zero instance has a recorded exact example. Question Five concerns first differences.",
+      "source_statement": "Section Five, page forty-five, Question Four asks whether the signed second difference takes every integer value and explicitly asks about zero."
+    },
+    "dependencies": "The correspondence uses Equation Eighty and Question Four in the fixed 2021 paper, the exact zero example and the definitions in the frozen Mathlib target.",
+    "domains": "The indices and positive lengths are natural numbers. Finite products are rational and the target values and signed differences are integers.",
+    "nonvacuity": "Every product eventually crosses two as its length grows. Odd numerators exclude equality to two at these starting positions. The recorded zero example gives an admissible center.",
+    "preparer": "site-publication-4d6306cb5b7e73f2e38648b6e554840db946d63e",
+    "reviewer": "site-review-sQNLBAm5FHS6V5YhkypEB8kWm0_T8N7uH5fH6pdbDhg",
+    "source_sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81",
+    "target_digest": "8a18f04446586d78b367bcc4e1899851a58e7b36ecba0217098195a63eb53b36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Five, page forty-five, Question Four in the list following Proposition Three. The preceding discussion defines the second difference. Section Five, page thirty-five, Equation Eighty and the sentence introducing Norton's length for starting indices greater than one.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the range question. He attributes the prime-product length to K. Norton.",
+    "revision": "4d6306cb5b7e73f2e38648b6e554840db946d63e",
+    "sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81"
+  },
+  "source_digest": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81",
+  "sources": {
+    "README.md": {
+      "sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primeAt : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)\n  let productFrom : ℕ → ℕ → ℚ := fun n k =>\n    (Finset.range k).prod (fun i =>\n      (primeAt (n + i) : ℚ) / ((primeAt (n + i) : ℚ) - 1))\n  let crossesThreshold : ℕ → ℕ → Prop := fun n k =>\n    0 < k ∧ productFrom n (k - 1) < 2 ∧ 2 < productFrom n k\n  ∀ m : ℤ, ∃ n previous current following : ℕ,\n    3 ≤ n ∧\n      crossesThreshold (n - 1) previous ∧\n      crossesThreshold n current ∧\n      crossesThreshold (n + 1) following ∧\n      (following : ℤ) + (previous : ℤ) - 2 * (current : ℤ) = m\n",
+    "state": "preparing",
+    "target_digest": "8a18f04446586d78b367bcc4e1899851a58e7b36ecba0217098195a63eb53b36"
+  },
+  "target_id": "proposition"
+}
