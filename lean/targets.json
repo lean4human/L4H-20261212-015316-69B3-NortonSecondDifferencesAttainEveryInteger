@@ -24,6 +24,30 @@
           "value": "此问考察跨过诺顿素数乘积阈值所需长度的相邻增量，以及这些增量之差能取哪些整数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first center is three, the empty product is one, both threshold inequalities are strict, and the range includes negative values and zero.",
+        "correspondence": {
+          "conclusion": "For every integer value there is an admissible center at which the signed second difference equals that value.",
+          "correspondence": "The zero-based Lean enumeration is shifted to one-based source indices. The products are rational and the difference is computed after casting lengths to integers.",
+          "definitions": "Equation Eighty on page thirty-five defines the crossing length with two strict comparisons. Page forty-five defines the second difference from three consecutive lengths.",
+          "hypotheses": "The length starts at the second prime or later. A center of at least three keeps all three starting indices in the domain of the length.",
+          "reviewer": "site-review-sQNLBAm5FHS6V5YhkypEB8kWm0_T8N7uH5fH6pdbDhg",
+          "scope": "The target states the affirmative range claim of Question Four. The explicit zero instance has a recorded exact example. Question Five concerns first differences.",
+          "source_statement": "Section Five, page forty-five, Question Four asks whether the signed second difference takes every integer value and explicitly asks about zero."
+        },
+        "dependencies": "The correspondence uses Equation Eighty and Question Four in the fixed 2021 paper, the exact zero example and the definitions in the frozen Mathlib target.",
+        "domains": "The indices and positive lengths are natural numbers. Finite products are rational and the target values and signed differences are integers.",
+        "evidence": {
+          "audit_sha256": "ed83c3d5be963c9429515bb17fe803de179024b4130ac9971bd8fe5d18a1d4d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e6ad560839d49716568c077b403bbdaa4e8999bca78ec8669737bc54e8ded7b"
+        },
+        "nonvacuity": "Every product eventually crosses two as its length grows. Odd numerators exclude equality to two at these starting positions. The recorded zero example gives an admissible center.",
+        "preparer": "site-publication-4d6306cb5b7e73f2e38648b6e554840db946d63e",
+        "reviewer": "site-review-sQNLBAm5FHS6V5YhkypEB8kWm0_T8N7uH5fH6pdbDhg",
+        "source_sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81",
+        "target_digest": "8a18f04446586d78b367bcc4e1899851a58e7b36ecba0217098195a63eb53b36"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "4d6306cb5b7e73f2e38648b6e554840db946d63e",
         "sha256": "e9bd086df61aa184a1889233e1f04c51eba0f1926e13d02af3f3453c4b0c9e81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a18f04446586d78b367bcc4e1899851a58e7b36ecba0217098195a63eb53b36"
     }
   }
